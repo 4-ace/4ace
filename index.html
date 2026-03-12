@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GadgetHub</title>
+    <style>
+        /* 1. ARCHITECTURE*/
+        :root {
+            --primary-clr: #4f46e5;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-clr: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --accent-soft: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 2. THE GRID FRAMEWORK */
+        .app-layout {
+            display: grid;
+            grid-template-areas:
+                "header  header"
+                "nav     nav"
+                "aside   main"
+                "footer  footer";
+            grid-template-columns: 300px 1fr;
+            grid-template-rows: auto auto 1fr auto;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 1.5rem;
+            padding: 0 1rem;
+        }
+
+        header {
+            grid-area: header;
+            padding: 2rem 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav {
+            grid-area: nav;
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--primary-clr);
+        }
+
+        aside {
+            grid-area: aside;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-clr);
+            height: fit-content;
+        }
+
+        main {
+            grid-area: main;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        section {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-clr);
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        kbd {
+            background: var(--accent-soft);
+            border: 1px solid #cbd5e1;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            transition: all 0.1s;
+            display: inline-block;
+        }
+
+        /* Visual feedback class */
+        kbd.active-key {
+            background-color: var(--primary-clr);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px var(--primary-clr);
+        }
+
+        mark {
+            background: #fef08a;
+            padding: 0 3px;
+            border-radius: 2px;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--primary-clr);
+            padding: 10px 20px;
+            background: var(--accent-soft);
+            font-style: italic;
+            margin: 1rem 0;
+        }
+
+        meter {
+            width: 100%;
+            height: 10px;
+        }
+
+        fieldset {
+            border: 1px solid var(--border-clr);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .app-layout {
+                grid-template-areas: "header" "nav" "main" "footer";
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                display: none;
+            }
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background-color: #1e293b;
+        }
+
+        th,
+        td {
+            border: 1px solid #5f6c7e;
+            padding: 12px;
+            text-align: center;
+            color: white;
+        }
+
+        th {
+            background-color: #213164;
+        }
+
+        /* --- INJECTED SNIPPET STYLES --- */
+        .concept-demo { overflow: auto; margin-top: 10px; }
+        p.concept { width: 30%; margin: 0 1.5%; float: left; }
+        p.concept img { max-width: 100%; height: auto; }
+        
+        .figure-demo { overflow: auto; }
+        figure#front-stack { float: left; margin: 10px 15px 10px 0; }
+        figure#back-stack { float: right; margin: 10px 0 10px 15px; }
+        .reference { color: Red; font-weight: bold; }
+        .figure-demo p:first-letter { font-size: xx-large; }
+        
+        .embedded-frame-demo { overflow: auto; }
+        article.left200 { width: 200px; float: left; margin-right: 15px; }
+        
+        .video-demo { position: relative; margin-top: 10px; }
+        .video-demo video { width: 100%; max-width: 500px; height: auto; }
+        .video-demo track { z-index: 100; }
+        
+        /* Utility spacing for demos */
+        .demo-item { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--border-clr); }
+        .demo-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <header>
+            <h1><ruby>GadgetHub <rt>Core System</rt></ruby> Pro</h1>
+            <div class="user-meta">
+                <a href="mailto:admin@gadgethub.ph">Protocol Link</a> |
+                <a href="#footer-ref">Fragment Link</a>
+            </div>
+        </header>
+
+        <nav>
+            <a href="#" accesskey="d">Dashboard</a>
+            <a href="#specs-section" accesskey="s">Technical Specs</a>
+            <a href="https://github.com" target="_blank">External Link-Target</a>
+        </nav>
+
+        <aside>
+            <h4 style="margin-bottom: 1rem;">System Controls</h4>
+            <p>Thermal Status:</p>
+            <meter min="0" max="100" low="30" high="75" optimum="20" value="45"></meter>
+            <br><br>
+            <p><abbr title="Central Processing Unit">CPU</abbr> Load: <mark>Stable</mark></p>
+            <p>Use <kbd id="console-key">A</kbd> for Console.</p>
+        </aside>
+
+        <main id="specs-section">
+            <section>
+                <h2>Terminal <dfn>Revision 3.0</dfn></h2>
+                <p>
+                    The system deployment was <strong>modified</strong> to increase <em>efficiency</em>.<br>
+                    <del>Legacy servers offline.</del> <ins>Edge nodes active.</ins>
+                    <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--border-clr);">
+                </p>
+
+                <p>Configuration Script:</p>
+                <pre id="script-output">
+# Initializing Protocol...
+set-execution-policy -Scope LocalMachine
+start-service gadget-hub
+                </pre>
+            </section>
+
+            <section>
+                <h3>Component Management</h3>
+                <form>
+                    <fieldset>
+                        <legend>Hardware Search</legend>
+                        <label for="hw-search">Select Part:</label>
+                        <input type="search" id="hw-search" list="parts-list" placeholder="Search components...">
+                        <datalist id="parts-list">
+                            <option value="A67-Chipset">
+                            <option value="X-Thermal-Fan">
+                            <option value="OLED-Panel-V2">
+                        </datalist>
+
+                        <br><br>
+
+                        <label>Overclock Range:</label>
+                        <input type="range" min="0" max="100" value="70">
+                    </fieldset>
+                </form>
+
+                <br>
+
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Gadget</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>iPhone 15</td>
+                            <td>Apple</td>
+                            <td>P 100,000</td>
+                        </tr>
+                        <tr>
+                            <td>Pixel 8</td>
+                            <td>Google</td>
+                            <td>P150,000</td>
+                        </tr>
+                        <tr>
+                            <td>Galaxy Watch 6</td>
+                            <td>Samsung</td>
+                            <td>P90,000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6" style="text-align: center; background-color: #0d204d; font-weight: bold;">
+                                &bull; Specs &bull; Color &bull; Sizes
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <br>
+
+                <blockquote cite="https://gadgethub.ph">
+                    "Web architecture is the <em>backbone</em> of digital innovation."
+                    <footer>— <cite>Technical Manifesto</cite></footer>
+                </blockquote>
+            </section>
+
+            <section id="html5-demos">
+                <h2>HTML5 Integration Demos</h2>
+                <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--border-clr);">
+
+                <div class="demo-item">
+                    <h4>1. Audio Embed</h4>
+                    <br>
+                    <audio controls>
+                        <source src="audio.mp3" type="audio/mpeg">
+                        <source src="audio.ogg" type="audio/ogg">
+                        [ Fallback Message ]
+                    </audio>
+                </div>
+
+                <div class="demo-item">
+                    <h4>2. Concept Cars (CSS Layout)</h4>
+                    <div class="concept-demo">
+                        <p class="concept"><strong>1. Mercedes Vision</strong><br> 
+                        <img src="concept-mercedes.jpg" alt="Mercedes">
+                        </p>
+                        <p class="concept"><strong>2. Toyota LQ</strong><br>
+                        <img src="concept-toyota.jpg" alt="Toyota">
+                        </p>
+                        <p class="concept"><strong>3. Fiat Centoveni</strong><br> 
+                        <img src="concept-fiat.jpg" alt="Fiat">
+                        </p>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>3. Modal Dialog</h4>
+                    <br>
+                    <button id="show" style="padding: 5px 10px; cursor: pointer;">Show Dialog</button>
+                    <p id="info" style="margin-top: 10px; color: var(--text-muted);"></p>
+                    <dialog id="dlog" style="padding: 20px; border-radius: 8px; border: 1px solid var(--border-clr);">
+                        Your Choices
+                        <br>
+                        <img src="dialog-qmark.svg" height="64" width="64" alt="Question Mark">
+                        <br><br>
+                        <button id="cncl" style="padding: 5px 10px; cursor: pointer;">Cancel</button>
+                        <button id="conf" style="padding: 5px 10px; cursor: pointer;">Confirm</button>
+                    </dialog>
+                </div>
+
+                <div class="demo-item">
+                    <div class="figure-demo">
+                        <h4>4. Web Development Stacks (Figures)</h4>
+                        <br>
+                        <figure id="front-stack">
+                          <img src="figure-front.png" alt="Front-end" width="160" height="145">
+                          <figcaption class="reference">Figure 1:Front-end Technologies</figcaption>
+                        </figure>
+                        <p>Front-end development, also known as client-side development, is the practice of producing HTML documents, CSS style sheets, and JavaScript script code <span class="reference">(Figure 1)</span> for a website or Web Application - so a user can see and interact with them directly.</p>
+                        
+                        <figure id="back-stack">
+                          <img src="figure-back.png" alt="Back-end" width="160" height="128" >
+                          <figcaption class="reference">Figure 2:Back-end Technologies</figcaption>
+                        </figure>
+                        <p>Back-end development, also known as server-side development, is the practice of producing complex websites using programming languages such as SQL, Java, PHP, or .NET <span class="reference">(Figure 2)</span> to provide features beyond front-end capabilities.</p>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>5. Embedded Frame</h4>
+                    <br>
+                    <div class="embedded-frame-demo">
+                        <article class="left200">
+                            <strong>Concept Cars Context</strong>
+                            <p style="font-size: 0.9em; margin-top: 10px;">Many of the creative and innovative concept cars premiered at the recent motor show left the audience in eager anticipation of their production.</p>
+                        </article>
+                        <aside style="float: left; border: none; padding: 0;">
+                            <iframe src="concept.html" width="300" height="220" style="border: 1px solid var(--border-clr); border-radius: var(--radius);"></iframe>
+                        </aside>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>6. Scaled Images</h4>
+                    <br>
+                    <img src="image-fish.png" style="background:Aqua" width="200" height="150" alt="Fish">
+                    <img src="image-fish.png" style="background:Aqua" width="150" height="112" alt="Fish">
+                    <img src="image-fish.png" style="background:Aqua" width="100" height="75" alt="Fish">
+                </div>
+
+                <div class="demo-item">
+                    <h4>7. Image Map</h4>
+                    <br>
+                    <img src="map.png" alt="Search" usemap="#search">
+                    <map name="search">
+                        <area shape="rect" coords="0,0,200,100" href="https://www.bing.com" alt="Bing Panel" title="Link to Bing">
+                        <area shape="rect" coords="200,0,400,100" href="https://www.ask.com" alt="Ask Panel" title="Link to Ask">
+                        <area shape="rect" coords="0,100,200,200" href="https://www.google.com" alt="Google Panel" title="Link to Google">
+                        <area shape="rect" coords="200,100,400,200" href="https://www.yahoo.com" alt="Yahoo Panel" title="Link to Yahoo">
+                    </map>
+                </div>
+
+                <div class="demo-item">
+                    <h4>8. Embedded Object (PDF)</h4>
+                    <br>
+                    <p>This is text in the main document that...<br><br>
+                    <object data="object-chart.pdf" type="application/pdf" width="100%" height="350" style="border: 1px solid var(--border-clr);">
+                    [ PDF Document - May require Adobe Reader Plugin ]
+                    </object>
+                    <br><br>...continues around an embedded resource.</p>
+                </div>
+
+                <div class="demo-item">
+                    <h4>9. Custom Audio Progress Bar</h4>
+                    <br>
+                    <audio id="snd">
+                        <source src="audio.mp3" type="audio/mpeg" >
+                        <source src="audio.ogg" type="audio/ogg" >
+                        [ Fallback Message ] 
+                    </audio>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img id="ctl" src="progress-button.png" width="32" height="32" alt="Control" style="cursor: pointer; background: var(--border-clr); border-radius: 50%;">
+                        <progress id="bar" value="0" style="flex-grow: 1;"></progress>
+                        <span id="num">[Audio]</span>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>10. Embedded SVG Vector</h4>
+                    <br>
+                    <embed src="vector-picker.svg" type="image/svg+xml" width="280" height="200">
+                </div>
+
+                <div class="demo-item">
+                    <h4>11. Video with Subtitles</h4>
+                    <div class="video-demo">
+                        <video controls>
+                            <source src="video.mp4" type="video/mp4" >
+                            <source src="video.webm" type="video/webm" >
+                            <track src="video.vtt" kind="subtitles" srclang="en" default>
+                            [ Fallback Message ]
+                        </video>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="footer-ref">
+            <p>&copy; 2026 GadgetHub Engineering Division. Verified via <abbr
+                    title="HyperText Markup Language">HTML5</abbr>.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Original Script ---
+        const kbdElement = document.getElementById('console-key');
+        const output = document.getElementById('script-output');
+
+        window.addEventListener('keydown', (event) => {
+            if (event.key.toLowerCase() === 'a') {
+                kbdElement.classList.add('active-key');
+                output.innerText += "\n> Console Access Granted via A...";
+                output.scrollTop = output.scrollHeight;
+            }
+        });
+
+        window.addEventListener('keyup', (event) => {
+            if (event.key.toLowerCase() === 'a') {
+                kbdElement.classList.remove('active-key');
+            }
+        });
+
+        // --- Injected Scripts (Isolated in IIFEs) ---
+        
+        // Modal Dialog Logic
+        ( function ( ) {
+            const dlog = document.getElementById( 'dlog' )
+            const info = document.getElementById( 'info' ) 
+            const show = document.getElementById( 'show' )
+            const cncl = document.getElementById( 'cncl' )
+            const conf = document.getElementById( 'conf' )
+
+            if(show && dlog) {
+                show.addEventListener( 'click',  function ( ) {
+                    dlog.showModal( )
+                    info.innerText = 'Modal Dialog Open' 
+                } )
+                
+                cncl.addEventListener( 'click',  function ( ) {
+                    dlog.close( )
+                    info.innerText = 'Modal Dialog Canceled' 
+                } )
+                
+                conf.addEventListener( 'click', function ( ) {
+                    dlog.close( )
+                    info.innerText = 'Modal Dialog Confirmed' 
+                } )
+            }
+        } ) ( );
+
+        // Audio Progress Bar Logic
+        ( function () {
+            const snd = document.getElementById( 'snd' )
+            const ctl = document.getElementById( 'ctl' )
+            const bar = document.getElementById( 'bar' )
+            const num = document.getElementById( 'num' )
+            
+            let run = true
+            
+            if(ctl && snd) {
+                ctl.onclick = function( ) {
+                    (run) ? snd.play( ) : snd.pause( )
+                    run = !run 
+                }
+                
+                snd.ontimeupdate = function( ) {
+                    bar.value = ( snd.currentTime / snd.duration )
+                    num.innerHTML = Math.floor( 100 * bar.value ) + '%'
+                }
+            }
+        } ) ( );
+    </script>
+
+</body>
+
+</html>
