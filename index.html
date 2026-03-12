@@ -206,6 +206,46 @@
         /* Utility spacing for demos */
         .demo-item { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--border-clr); }
         .demo-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        /* --- BATCH 2 INJECTED SNIPPET STYLES --- */
+        
+        /* Column Styling Table Reset */
+        .demo-col-style table { width: 500px; border-collapse: collapse; background: #fff; margin: 10px 0; }
+        .demo-col-style th, .demo-col-style td { border: none; color: black; }
+        .demo-col-style tbody th { background: DeepPink; color: White; }
+        .demo-col-style tbody td { padding: 3px; text-align: center; }
+        .demo-col-style tfoot { font-size: small; }
+        .demo-col-style colgroup.sidebar col { width: 70px; }
+        .demo-col-style colgroup.info col { width: 80px; }
+        .demo-col-style colgroup.info { border-left: 2px solid White; }
+        .demo-col-style colgroup col.stripe { background: Pink; }
+
+        /* Description List */
+        .demo-dl dt { color: Blue; font-weight: bold; margin-top: 10px; }
+        .demo-dl dfn { color: Red; font-size: 20pt; }
+        .demo-dl dd { margin-left: 20px; }
+        .demo-dl dd.grammar { color: Green; }
+        .demo-dl dd.spoken { color: Purple; }
+
+        /* Enhanced Table Reset */
+        .demo-enhanced-table table { width: 500px; border: 5px solid Black; background: #fff; margin: 10px 0; border-collapse: separate; }
+        .demo-enhanced-table td, .demo-enhanced-table th { border: 1px solid Black; color: black; background: transparent; padding: 5px; }
+        .demo-enhanced-table thead { background: Pink; }
+        .demo-enhanced-table th.next { background: DeepPink; color: White; }
+        .demo-enhanced-table tfoot { background: HotPink; }
+
+        /* Row Spanning Table Reset */
+        .demo-row-span table { width: 500px; border: 5px solid Black; background: #fff; margin: 10px 0; border-collapse: separate; }
+        .demo-row-span td, .demo-row-span th { border: 1px solid Black; color: black; background: transparent; padding: 5px; }
+        .demo-row-span td[rowspan="2"] { background: Pink; }
+        .demo-row-span td[rowspan="3"] { background: HotPink; }
+
+        /* Basic Table Reset */
+        .demo-basic-table table { width: 500px; border: 5px solid Black; background: #fff; margin: 10px 0; border-collapse: separate; }
+        .demo-basic-table td, .demo-basic-table th { border: 1px solid Black; color: black; background: transparent; padding: 5px; }
+
+        /* Lists */
+        .demo-list ol, .demo-list ul { margin-left: 40px; margin-bottom: 15px; }
     </style>
 </head>
 
@@ -316,10 +356,12 @@ start-service gadget-hub
                 </blockquote>
             </section>
 
+            <!-- INJECTED HTML5 DEMOS SECTION -->
             <section id="html5-demos">
                 <h2>HTML5 Integration Demos</h2>
                 <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--border-clr);">
 
+                <!-- BATCH 1 DEMOS -->
                 <div class="demo-item">
                     <h4>1. Audio Embed</h4>
                     <br>
@@ -454,6 +496,180 @@ start-service gadget-hub
                         </video>
                     </div>
                 </div>
+
+                <!-- BATCH 2 DEMOS -->
+                
+                <div class="demo-item">
+                    <h4>12. Column Styling (Table)</h4>
+                    <div class="demo-col-style">
+                        <table>
+                            <caption>Breakfast Flights</caption>
+                            
+                            <colgroup class="sidebar"><col></colgroup>
+                            <colgroup class="info"><col class="stripe"><col><col class="stripe"></colgroup>
+                            <colgroup class="info"><col><col class="stripe"></colgroup>
+                            
+                            <thead><tr><th colspan="6">New York (JFK) - Los Angeles (LAX)</tr></thead>
+                            
+                            <tbody>
+                            <tr><th><th>American<br>Airlines<th>Delta<br>Air Lines<th>Alaska<br>Airlines<th>United<th>Continental</tr>
+                            
+                            <tr><th>Departure<td>08:30<td>07:00<td>07:30<td>07:55<td>08:35</tr>
+                            <tr><th>Arrival<td>12:05<td>10:30<td>10:45<td>11:30<td>12:00</tr>
+                            <tr><th>Duration<td>6h35min<td>6h30min<td>6h15min<td>6h35min<td>6h25min</tr>
+                            <tr><th>Price<td>$179<td>$195<td>$235<td>$225<td>$189</tr>
+                            </tbody>
+                            
+                            <tfoot><tr><td colspan="6">&bull; Flights are Non-Stop &bull; Times are Local &bull; Tickets are 1-Way &bull; Prices Include Tax</tr></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>13. Description List</h4>
+                    <div class="demo-dl">
+                        <!-- Questions and answers -->
+                        <dl>
+                          <dt>What is HTML?</dt>
+                          <dd>The HyperText Markup Language</dd>
+                          <dt>What is it used for?</dt>
+                          <dd>Web page structure.</dd>
+                        </dl>
+                        
+                        <!-- Terms with multiple descriptions -->
+                        <dl>
+                        <dt><dfn>Homonym</dfn></dt>
+                        <dd class="grammar">noun</dd>
+                        <dd class="spoken">[hom-uh-nim]</dd>
+                        <dd>a word the same as another in sound and spelling but different in meaning</dd>
+                        </dl>
+                        
+                        <dl>
+                        <dt><dfn>Mouse</dfn></dt>
+                        <dd class="grammar">noun</dd>
+                        <dd class="spoken">[mous]</dd>
+                        <dd>a small animal of various rodent families</dd>
+                        <dd>a palm-sized button-operated device used to move a computer cursor</dd>
+                        <dd>a quiet, timid person</dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>14. Enhanced Table</h4>
+                    <div class="demo-enhanced-table">
+                        <table>
+                            <caption>An Enhanced Table</caption>
+                            
+                            <thead>
+                            <tr><td colspan="4">Header Information</tr>
+                            </thead>
+                            
+                            <tbody>
+                            <tr><th><th>Column 1<th>Column 2<th>Column 3</tr>
+                            <tr><th>Row 1<td>Cell 1.1<td>Cell 1.2<td>Cell 1.3</tr>
+                            <tr><th>Row 2<td>Cell 2.1<td>Cell 2.2<td>Cell 2.3</tr>
+                            <tr><th>Row 3<td>Cell 3.1<td>Cell 3.2<td>Cell 3.3</tr>
+                            </tbody>
+                            
+                            <tbody>
+                            <tr><th colspan="4" class="next">Next section</tr>
+                            <tr><th>Row 4<td>Cell 4.1<td>Cell 4.2<td>Cell 4.3</tr>
+                            <tr><th>Row 5<td>Cell 5.1<td>Cell 5.2<td>Cell 5.3</tr>
+                            <tr><th>Row 6<td>Cell 6.1<td>Cell 6.2<td>Cell 6.3</tr>
+                            </tbody>
+                            
+                            <tfoot>
+                            <tr><td colspan="4">Footer Information</tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>15. Ordered List</h4>
+                    <div class="demo-list">
+                        <ol>
+                        <li>HTML</li>
+                        <li>Cascading Style Sheets</li>
+                        <li>JavaScript</li>
+                        </ol>
+                        
+                        <ol style="list-style-type:upper-roman">
+                        <li>C Programming</li>
+                        <li>C++ Programming</li>
+                        <li>C# Programming</li>
+                        </ol>
+                        
+                        <ol start="100">
+                        <li>Bash<li>PHP<li>Python</ol>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>16. Row Spanning Table</h4>
+                    <div class="demo-row-span">
+                        <!-- Includes the active row-spanning block provided in the snippet -->
+                        <table>
+                            <caption>A Table Spanning Rows</caption>
+                            
+                            <tr><th><th>Column 1<th>Column 2<th>Column 3</tr>
+                            
+                            <tr><th>Row 1<td rowspan="2">Cell 1.1+2.1</td><td>Cell 1.2<td rowspan="3">Cell 1.3+2.3+3.3</tr>
+                            
+                            <tr><th>Row 2<td rowspan="2">Cell 2.2+3.2</td></tr>
+                            
+                            <tr><th>Row 3<td>Cell 3.1</tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>17. Basic Table</h4>
+                    <div class="demo-basic-table">
+                        <table>
+                            <tr><td>Cell 1.1<td>Cell 1.2<td>Cell 1.3</tr>
+                            <tr><td>Cell 2.1<td>Cell 2.2<td>Cell 2.3</tr>
+                            <tr><td>Cell 3.1<td>Cell 3.2<td>Cell 3.3</tr>
+                        </table>
+                        <br>
+                        <!-- Includes the uncommented block for completeness -->
+                        <table>
+                            <caption>A Basic Table</caption>
+                            <tr><th><th>Column 1<th>Column 2<th>Column 3</tr>
+                            <tr><th>Row 1<td>Cell 1.1<td>Cell 1.2<td>Cell 1.3</tr>
+                            <tr><th>Row 2<td>Cell 2.1<td>Cell 2.2<td>Cell 2.3</tr>
+                            <tr><th>Row 3<td>Cell 3.1<td>Cell 3.2<td>Cell 3.3</tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="demo-item">
+                    <h4>18. Unordered List</h4>
+                    <div class="demo-list">
+                        <ul>
+                        <li>HTML</li>
+                        <li>Cascading Style Sheets</li>
+                        <li>JavaScript</li>
+                        </ul>
+                        
+                        <ul style="list-style-type:circle">
+                        <li>C Programming</li>
+                        <li>C++ Programming</li>
+                        <li>C# Programming</li>
+                        </ul>
+                        
+                        <ul style="list-style-type:square">
+                        <li>Bash<li>PHP<li>Python</ul>
+                        
+                        <ul style="list-style-image:url(ulist-go.png)">
+                        <li>Access</li>
+                        <li>Excel VBA</li>
+                        <li>Visual Basic</li>
+                        </ul>
+                    </div>
+                </div>
+
             </section>
         </main>
 
